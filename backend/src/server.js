@@ -15,10 +15,16 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Import routes
+const taskRoutes = require('./routes/tasks');
+
 // Basic health check route
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Server is running' });
 });
+
+// Use routes
+app.use('/api/tasks', taskRoutes);
 
 const PORT = process.env.PORT || 5000;
 
