@@ -5,9 +5,12 @@ const Task = require('../models/Task');
 // GET /api/tasks - Get all tasks
 router.get('/', async (req, res) => {
   try {
+    console.log('GET /api/tasks - Fetching all tasks');
     const tasks = await Task.find().sort({ createdAt: -1 });
+    console.log('Tasks found:', tasks.length);
     res.json(tasks);
   } catch (error) {
+    console.error('Error fetching tasks:', error);
     res.status(500).json({ message: error.message });
   }
 });
